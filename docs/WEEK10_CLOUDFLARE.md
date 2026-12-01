@@ -1,6 +1,6 @@
 # Week 10 Cloudflare deployment setup
 
-Status: configuration prepared; a successful cloud build and live verification are still required.
+Status: Cloudflare production deployment and HTTP verification succeeded on 2026-12-01. See [Week 10 submission](WEEK10_SUBMISSION.md) for current workflows, verified results and remaining limitations.
 
 Use Workers Free. This configuration does not provision Containers, paid databases, AI services, or a custom domain. Do not upgrade the account.
 

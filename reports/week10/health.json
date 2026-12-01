@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-01T07:54:16.344Z",
+  "results": [
+    {
+      "url": "https://artguard.keunsu2889.workers.dev/",
+      "status": 200,
+      "latencyMs": 722,
+      "valid": true
+    },
+    {
+      "url": "https://artguard.keunsu2889.workers.dev/health",
+      "status": 200,
+      "latencyMs": 171,
+      "valid": true
+    },
+    {
+      "url": "https://artguard.keunsu2889.workers.dev/runtime-config.js",
+      "status": 200,
+      "latencyMs": 167,
+      "valid": true
+    }
+  ]
+}

@@ -15,7 +15,7 @@
 
 | 요구사항 | 구현 및 증빙 | 검증 상태 |
 | --- | --- | --- |
-| GitHub Pages 프런트엔드 자동 배포 | main의 frontend 변경 → Node 빌드 → Pages artifact → deploy-pages. 기존 9주차 증빙 루트는 보존하고 `/ArtGuard/app/`에 앱 배포 | 워크플로우 작성, 실행 결과는 아래 Actions 링크에서 확인 |
+| GitHub Pages 프런트엔드 자동 배포 | main의 frontend 변경 → Node 빌드 → Pages artifact → deploy-pages. 기존 9주차 증빙 루트는 보존하고 `/ArtGuard/app/`에 앱 배포 | 배포 성공 및 앱·JS·CSS HTTP 200 확인 |
 | PR 프리뷰 환경 | Cloudflare Workers Builds에서 GitHub ArtGuard 연결 및 Enable Preview builds 활성화. Preview command는 `npx wrangler preview`, 운영은 main | 설정 확인. 실제 PR 프리뷰 URL 검증은 아직 미완료 |
 | Docker 배포 파이프라인 전략 | 다단계 이미지, 비루트 실행, HEALTHCHECK, PR smoke test, main GHCR 게시, SHA 고정 배포·롤백 | 기존 자동화 코드 및 아래 전략 문서화 |
 | 외부 클라우드 서버리스 자동 배포 | Cloudflare Workers Free + Git 연동. `wrangler.jsonc`의 Worker와 정적 파일 배포 | 최초 배포 및 로그인 제거 후 Git push 자동 재배포 확인 |
@@ -23,10 +23,11 @@
 
 ### 실행 결과
 
-- [Pages 실행 목록](https://github.com/KTheES/ArtGuard/actions/workflows/week9-evidence-pages.yml)
-- [Cloudflare 코드 검증 실행 목록](https://github.com/KTheES/ArtGuard/actions/workflows/week10-cloudflare.yml)
+- [Pages 배포 성공 실행 (attempt 2)](https://github.com/KTheES/ArtGuard/actions/runs/46602287460/attempts/2)
+- [GitHub Pages 프런트엔드 라이브 URL](https://kthees.github.io/ArtGuard/app/)
+- [Cloudflare 코드 검증 성공 실행](https://github.com/KTheES/ArtGuard/actions/runs/46602287447)
 - [Docker 실행 목록](https://github.com/KTheES/ArtGuard/actions/workflows/container-publish.yml)
-- [헬스체크 실행 목록 및 JSON artifact](https://github.com/KTheES/ArtGuard/actions/workflows/week10-deployment-monitor.yml)
+- [헬스체크 성공 실행 및 JSON artifact](https://github.com/KTheES/ArtGuard/actions/runs/46602287616)
 
 ## 배포 흐름
 
