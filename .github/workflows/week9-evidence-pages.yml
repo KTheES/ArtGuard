@@ -1,4 +1,4 @@
-name: Deploy Week 9 Evidence Page
+name: Deploy Frontend and Evidence to GitHub Pages
 
 on:
   push:
@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - "week9-evidence/**"
+      - "frontend/**"
+      - "scripts/build-pages.mjs"
       - ".github/workflows/week9-evidence-pages.yml"
   workflow_dispatch:
 
@@ -31,10 +33,17 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build frontend and preserve Week 9 evidence
+        run: node scripts/build-pages.mjs
+
       - name: Upload evidence site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: week9-evidence
+          path: .pages-site
 
       - name: Deploy evidence site
         id: deployment

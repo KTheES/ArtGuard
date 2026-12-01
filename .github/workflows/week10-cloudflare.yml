@@ -1,0 +1,30 @@
+name: Week 10 Cloudflare Deployment Checks
+on:
+  push:
+    branches: [main]
+    paths: ['frontend/**', 'cloudflare/**', 'wrangler.jsonc', '.github/workflows/week10-cloudflare.yml']
+  pull_request:
+    paths: ['frontend/**', 'cloudflare/**', 'wrangler.jsonc', '.github/workflows/week10-cloudflare.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test serverless routes
+        run: node --test cloudflare/worker.test.mjs
+      - name: Build deployable frontend
+        run: node frontend/scripts/build.mjs
+      - name: Explain connected deployment
+        run: |
+          echo '### Cloudflare Workers Builds' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Publishing runs in the connected Cloudflare Git integration, not this validation job.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Production: main -> npx wrangler deploy. Branch/PR preview: npx wrangler preview.' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Build gate configured in Cloudflare: node --test cloudflare/worker.test.mjs && node frontend/scripts/build.mjs' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Live: https://artguard.keunsu2889.workers.dev/' >> "$GITHUB_STEP_SUMMARY"

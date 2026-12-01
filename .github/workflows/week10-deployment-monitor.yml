@@ -1,0 +1,35 @@
+name: Week 10 Deployment Health Monitor
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 0 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'cloudflare/**'
+      - 'wrangler.jsonc'
+      - 'scripts/check-deployment.mjs'
+      - '.github/workflows/week10-deployment-monitor.yml'
+permissions:
+  contents: read
+concurrency:
+  group: week10-health
+  cancel-in-progress: false
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check live edge deployment
+        run: node scripts/check-deployment.mjs
+      - name: Preserve status and response time report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: week10-health-${{ github.run_id }}
+          path: reports/week10/health.json
+          retention-days: 14

@@ -24,3 +24,4 @@ reports/security/npm-audit.json
 *.log
 /prd.md
 reports/week13/runtime/
+.pages-site/
