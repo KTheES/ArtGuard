@@ -10,6 +10,14 @@
     "run_worker_first": ["/health", "/runtime-config.js", "/api/*"]
   },
   "observability": { "enabled": true, "head_sampling_rate": 1 },
+  "previews": {
+    "vars": {
+      "FF_CONFIDENCE_BADGES": "true",
+      "FF_ENHANCED_UPLOAD": "false",
+      "FF_COMPACT_NAV": "false",
+      "EXPERIMENT_UPLOAD_CTA": "true"
+    }
+  },
   "vars": {
     "FF_CONFIDENCE_BADGES": "true",
     "FF_ENHANCED_UPLOAD": "false",

@@ -1,0 +1,108 @@
+{
+  "schema": 2,
+  "date": "2026-12-02",
+  "runId": "fb3c83fa-a95b-46aa-ac63-aef7a29aad10",
+  "assessmentHash": "20e262d6530f97f5f734c6f47ca58c8308977f8fe1ef112951ad6c7f08fc081b",
+  "rows": [
+    {
+      "persona": "P01",
+      "variant": "treatment",
+      "action": "click",
+      "runId": "fb3c83fa-a95b-46aa-ac63-aef7a29aad10",
+      "observedAt": "2026-12-01T15:17:29.680Z",
+      "exposure": true,
+      "click": true,
+      "scenarioPassed": true
+    },
+    {
+      "persona": "P02",
+      "variant": "treatment",
+      "action": "click",
+      "runId": "fb3c83fa-a95b-46aa-ac63-aef7a29aad10",
+      "observedAt": "2026-12-01T15:17:29.873Z",
+      "exposure": true,
+      "click": true,
+      "scenarioPassed": true
+    },
+    {
+      "persona": "P03",
+      "variant": "treatment",
+      "action": "click",
+      "runId": "fb3c83fa-a95b-46aa-ac63-aef7a29aad10",
+      "observedAt": "2026-12-01T15:17:30.065Z",
+      "exposure": true,
+      "click": true,
+      "scenarioPassed": true
+    },
+    {
+      "persona": "P04",
+      "variant": "control",
+      "action": "defer",
+      "runId": "fb3c83fa-a95b-46aa-ac63-aef7a29aad10",
+      "observedAt": "2026-12-01T15:17:30.225Z",
+      "exposure": true,
+      "click": false,
+      "scenarioPassed": true
+    },
+    {
+      "persona": "P05",
+      "variant": "control",
+      "action": "click",
+      "runId": "fb3c83fa-a95b-46aa-ac63-aef7a29aad10",
+      "observedAt": "2026-12-01T15:17:30.423Z",
+      "exposure": true,
+      "click": true,
+      "scenarioPassed": true
+    },
+    {
+      "persona": "P06",
+      "variant": "treatment",
+      "action": "click",
+      "runId": "fb3c83fa-a95b-46aa-ac63-aef7a29aad10",
+      "observedAt": "2026-12-01T15:17:30.620Z",
+      "exposure": true,
+      "click": true,
+      "scenarioPassed": true
+    },
+    {
+      "persona": "P07",
+      "variant": "control",
+      "action": "defer",
+      "runId": "fb3c83fa-a95b-46aa-ac63-aef7a29aad10",
+      "observedAt": "2026-12-01T15:17:30.760Z",
+      "exposure": true,
+      "click": false,
+      "scenarioPassed": true
+    },
+    {
+      "persona": "P08",
+      "variant": "control",
+      "action": "defer",
+      "runId": "fb3c83fa-a95b-46aa-ac63-aef7a29aad10",
+      "observedAt": "2026-12-01T15:17:30.922Z",
+      "exposure": true,
+      "click": false,
+      "scenarioPassed": true
+    },
+    {
+      "persona": "P09",
+      "variant": "treatment",
+      "action": "click",
+      "runId": "fb3c83fa-a95b-46aa-ac63-aef7a29aad10",
+      "observedAt": "2026-12-01T15:17:31.104Z",
+      "exposure": true,
+      "click": true,
+      "scenarioPassed": true
+    },
+    {
+      "persona": "P10",
+      "variant": "treatment",
+      "action": "click",
+      "runId": "fb3c83fa-a95b-46aa-ac63-aef7a29aad10",
+      "observedAt": "2026-12-01T15:17:31.303Z",
+      "exposure": true,
+      "click": true,
+      "scenarioPassed": true
+    }
+  ]
+}
