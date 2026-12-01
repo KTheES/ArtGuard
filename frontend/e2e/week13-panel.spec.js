@@ -21,10 +21,9 @@ for (const persona of panel.personas) {
         await route.fulfill({json:{success:true, data}});
       });
       if (persona.id === 'P10') await page.setViewportSize({width:390,height:844});
+      // Preserve historical panel assignment IDs after removing authentication.
+      await page.addInitScript(id => localStorage.setItem('artguard-visitor-id', id), email);
       await page.goto('/');
-      await page.getByLabel('이메일').fill(email);
-      await page.getByLabel('비밀번호').fill('synthetic-password');
-      await page.getByRole('button', {name:'로그인',exact:true}).click();
       const label = UPLOAD_CTA_EXPERIMENT.variants.find(v => v.key === variant).label;
       const cta = page.getByRole('button',{name:label,exact:true});
       await expect(cta).toBeVisible();
