@@ -1,0 +1,20 @@
+{
+  "verifiedDateKST": "2026-12-02",
+  "pr": "https://github.com/KTheES/ArtGuard/pull/45",
+  "commit": "12f2593bcd7449331abccb424d639ff1fd9e6e41",
+  "buildId": "e6251a60-11b3-4882-a63f-7a2379930211",
+  "previewUrl": "https://week10-preview-verification-artguard.keunsu2889.workers.dev",
+  "deploymentUrl": "https://5381cc0e-artguard.keunsu2889.workers.dev",
+  "previewStatus": 200,
+  "previewMarker": true,
+  "productionStatus": 200,
+  "productionUnchanged": true,
+  "healthStatus": 200,
+  "health": {
+    "status": "ok",
+    "service": "artguard-edge",
+    "backend": "not-configured"
+  },
+  "appJsStatus": 200,
+  "browserCheck": "Preview heading and upload form verified; no authentication required. Storage backend remains unconfigured."
+}

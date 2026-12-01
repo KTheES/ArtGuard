@@ -1,6 +1,6 @@
 # 10주차 제출: 멀티 플랫폼 배포 자동화
 
-검증일: 2026-12-01 (KST)
+검증일: 2026-12-02 (KST)
 
 ## 제출 링크
 
@@ -16,7 +16,7 @@
 | 요구사항 | 구현 및 증빙 | 검증 상태 |
 | --- | --- | --- |
 | GitHub Pages 프런트엔드 자동 배포 | main의 frontend 변경 → Node 빌드 → Pages artifact → deploy-pages. 기존 9주차 증빙 루트는 보존하고 `/ArtGuard/app/`에 앱 배포 | 배포 성공 및 앱·JS·CSS HTTP 200 확인 |
-| PR 프리뷰 환경 | Cloudflare Workers Builds에서 GitHub ArtGuard 연결 및 Enable Preview builds 활성화. Preview command는 `npx wrangler preview`, 운영은 main | 설정 확인. 실제 PR 프리뷰 URL 검증은 아직 미완료 |
+| PR 프리뷰 환경 | Cloudflare Workers Builds에서 GitHub ArtGuard 연결 및 Enable Preview builds 활성화. Preview command는 `npx wrangler preview`, 운영은 main | PR #45 자동 프리뷰 배포 성공, HTTP 200 및 운영과 분리 확인 |
 | Docker 배포 파이프라인 전략 | 다단계 이미지, 비루트 실행, HEALTHCHECK, PR smoke test, main GHCR 게시, SHA 고정 배포·롤백 | 기존 자동화 코드 및 아래 전략 문서화 |
 | 외부 클라우드 서버리스 자동 배포 | Cloudflare Workers Free + Git 연동. `wrangler.jsonc`의 Worker와 정적 파일 배포 | 최초 배포 및 로그인 제거 후 Git push 자동 재배포 확인 |
 | 헬스체크·모니터링 | `/health`, Workers Observability 로그, 매일 HTTP 상태·응답 시간 검사와 Actions artifact | 공개 3개 엔드포인트 HTTP 200 확인. 정기 워크플로우 추가 |
@@ -26,8 +26,20 @@
 - [Pages 배포 성공 실행 (attempt 2)](https://github.com/KTheES/ArtGuard/actions/runs/46602287460/attempts/2)
 - [GitHub Pages 프런트엔드 라이브 URL](https://kthees.github.io/ArtGuard/app/)
 - [Cloudflare 코드 검증 성공 실행](https://github.com/KTheES/ArtGuard/actions/runs/46602287447)
-- [Docker 실행 목록](https://github.com/KTheES/ArtGuard/actions/workflows/container-publish.yml)
+- [Docker 빌드·게시 성공 실행](https://github.com/KTheES/ArtGuard/actions/runs/46601260005)
 - [헬스체크 성공 실행 및 JSON artifact](https://github.com/KTheES/ArtGuard/actions/runs/46602287616)
+
+## PR 프리뷰 실검증 (2026-12-02)
+
+- [검증 PR #45](https://github.com/KTheES/ArtGuard/pull/45)
+- [프리뷰 라이브 URL](https://week10-preview-verification-artguard.keunsu2889.workers.dev/)
+- [검증한 배포의 고유 URL](https://5381cc0e-artguard.keunsu2889.workers.dev/)
+- [Cloudflare 자동 배포 성공 체크](https://github.com/KTheES/ArtGuard/pull/45/checks?check_run_id=142875727061)
+- [공개 HTTP 검증 JSON](../reports/week10/preview-verification.json)
+
+PR 브랜치 `week10-preview-verification`의 커밋 `12f2593bcd7449331abccb424d639ff1fd9e6e41` 푸시로 프리뷰가 자동 생성됐다. 프리뷰는 `WEEK 10 · PR PREVIEW` 표시, 운영은 `CREATOR WORKSPACE` 표시를 유지하여 main에 병합하지 않고 변경을 확인할 수 있다. 프리뷰 홈페이지·app.js·health 모두 HTTP 200이며 브라우저에서 로그인 없이 등록 양식을 여는 것까지 확인했다. 실제 파일 저장·탐지는 검증 대상에 포함하지 않는다.
+
+최초 빌드는 `wrangler.jsonc`의 `previews` 블록 누락으로 실패했다. 별도의 프리뷰 환경변수를 추가한 후 테스트 4개 및 Cloudflare 빌드·배포가 성공했다. PR은 제출 증빙을 위해 열린 상태로 보존한다. PR을 닫거나 프리뷰를 삭제하면 주소가 더 이상 유지되지 않을 수 있다.
 
 ## 배포 흐름
 

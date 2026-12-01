@@ -28,10 +28,8 @@ After deployment, use the URL actually returned by Cloudflare:
 4. `/api/v1/auth/login` returns HTTP 503: the Spring application backend has not been deployed. This is not a full backend replacement.
 5. In Workers Observability, verify request counts, errors and invocation logs. Logs are enabled by wrangler.jsonc; avoid sending credentials or personal data in URL query parameters.
 
-## Remaining assignment evidence
+## Verified assignment evidence
 
-- Record the successful Cloudflare build and live health response.
-- Deploy the frontend on GitHub Pages, Vercel or Netlify as explicitly required by the assignment; a Workers frontend alone does not replace that requirement.
-- Record a real PR preview URL and verify isolation from production.
-- Link the existing container-publish workflow and document image promotion, health checks and rollback strategy.
-- Do not mark Week 10 complete until the above evidence is recorded.
+See [WEEK10_SUBMISSION.md](WEEK10_SUBMISSION.md) for Pages deployment, Docker strategy, monitor results and PR #45 preview links. Preview deployment and production isolation were verified on 2026-12-02; the raw HTTP result is in reports/week10/preview-verification.json.
+
+`wrangler preview` requires the `previews.vars` block in wrangler.jsonc. Preview variables are declared separately from production variables. No production database or paid bindings are configured.
