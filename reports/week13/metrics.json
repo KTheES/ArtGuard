@@ -11,7 +11,8 @@
     "2026-12-01",
     "2026-12-02",
     "2026-12-03",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-05"
   ],
   "complete": false,
   "history": [
@@ -232,6 +233,28 @@
       "clicks": 4,
       "ctr": 0.6666666666666666,
       "deferred": 2,
+      "left": 0,
+      "failures": 0
+    },
+    {
+      "date": "2026-12-05",
+      "variant": "control",
+      "personas": 4,
+      "exposures": 4,
+      "clicks": 2,
+      "ctr": 0.5,
+      "deferred": 2,
+      "left": 0,
+      "failures": 0
+    },
+    {
+      "date": "2026-12-05",
+      "variant": "treatment",
+      "personas": 6,
+      "exposures": 6,
+      "clicks": 6,
+      "ctr": 1,
+      "deferred": 0,
       "left": 0,
       "failures": 0
     }

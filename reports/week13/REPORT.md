@@ -1,6 +1,6 @@
 # Week 13 experiment report
 
-Updated: 2026-12-04 KST. Valid observed dates: 10/14. IN PROGRESS — NOT COMPLETE.
+Updated: 2026-12-05 KST. Valid observed dates: 11/14. IN PROGRESS — NOT COMPLETE.
 
 Synthetic Copilot decisions replayed in a mocked browser. Auto model selection can vary. Not independent humans or causal conversion evidence. Manual and scripted pilot days excluded.
 
@@ -26,6 +26,8 @@ Synthetic Copilot decisions replayed in a mocked browser. Auto model selection c
 | 2026-12-03 | treatment | 6 | 5 | 83.3% | 1 | 0 | 0 |
 | 2026-12-04 | control | 4 | 1 | 25.0% | 3 | 0 | 0 |
 | 2026-12-04 | treatment | 6 | 4 | 66.7% | 2 | 0 | 0 |
+| 2026-12-05 | control | 4 | 2 | 50.0% | 2 | 0 | 0 |
+| 2026-12-05 | treatment | 6 | 6 | 100.0% | 0 | 0 | 0 |
 
 Excluded invalid days: 1. Failures remain in guardrails. Incomplete batches cannot count as a full day.
 
