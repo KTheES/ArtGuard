@@ -1,0 +1,82 @@
+{
+  "schema": 2,
+  "evaluatedDate": "2026-12-06",
+  "generatedAt": "2026-12-06T06:47:51.561Z",
+  "evaluator": "GitHub Copilot CLI / auto",
+  "method": "Fresh single-session synthetic panel. Prior feedback and preferredVariant excluded from prompt. Ten roles in one model response, not ten independent people. CLI tools and memory disabled.",
+  "cliVersion": "GitHub Copilot CLI 1.0.114.\nRun 'copilot update' to check for updates.",
+  "modelSelection": "auto (underlying model may vary)",
+  "prompt": "You are evaluating a prototype as ten synthetic personas, NOT real human interviewees.\nUse only the supplied screen facts. Do not use tools, prior sessions, memories, or outside sources.\nScreen: 내 작품. 작품을 등록하고 분석 진행 상태를 확인하세요. 아직 등록한 작품이 없습니다. 첫 작품을 업로드하세요.\nThe assigned CTA is below. Clicking opens 새 작품 등록 with title, description, PNG/JPEG file input (max 20 MiB).\nThis screen has no visible privacy/deletion policy or legal guarantee explanation. Backend is mocked.\nFor each persona choose click, defer (needs information), or leave (abandon session) based on its own goal.\nDo not optimize arm totals, force variation, claim completed uploads, or infer legal protection.\nReport understanding as integer 1..5 and a specific Korean reason. Distinguish understanding from willingness.\nReturn ONLY JSON: {\"responses\":[{\"persona\":\"P01\",\"variant\":\"treatment\",\"action\":\"click|defer|leave\",\"understanding\":1,\"reason\":\"...\"}]}.\nInclude every persona exactly once, preserve the assigned variant. These are hypothetical judgments.\n[{\"persona\":\"P01\",\"role\":\"초보 일러스트레이터\",\"scenario\":\"처음 작품을 등록하며 무엇이 시작되는지 확인한다\",\"variant\":\"treatment\",\"cta\":\"첫 작품 보호하기\"},{\"persona\":\"P02\",\"role\":\"숙련 프리랜서\",\"scenario\":\"반복 등록을 빠르게 수행한다\",\"variant\":\"treatment\",\"cta\":\"첫 작품 보호하기\"},{\"persona\":\"P03\",\"role\":\"디지털 접근성 중시 작가\",\"scenario\":\"키보드로 로그인과 등록 버튼을 탐색한다\",\"variant\":\"treatment\",\"cta\":\"첫 작품 보호하기\"},{\"persona\":\"P04\",\"role\":\"저작권 침해 경험 작가\",\"scenario\":\"등록 이후 탐지와 법적 보호의 차이를 확인한다\",\"variant\":\"control\",\"cta\":\"작품 등록\"},{\"persona\":\"P05\",\"role\":\"시간이 부족한 학생\",\"scenario\":\"과제 작품 한 장을 빠르게 등록한다\",\"variant\":\"control\",\"cta\":\"작품 등록\"},{\"persona\":\"P06\",\"role\":\"작은 스튜디오 운영자\",\"scenario\":\"여러 작품의 모니터링 업무를 관리한다\",\"variant\":\"treatment\",\"cta\":\"첫 작품 보호하기\"},{\"persona\":\"P07\",\"role\":\"개인정보에 민감한 사진가\",\"scenario\":\"업로드 전 이미지 이용 범위를 확인한다\",\"variant\":\"control\",\"cta\":\"작품 등록\"},{\"persona\":\"P08\",\"role\":\"온라인 판매 초보자\",\"scenario\":\"상품 이미지 도용 방지 수단을 찾는다\",\"variant\":\"control\",\"cta\":\"작품 등록\"},{\"persona\":\"P09\",\"role\":\"신중한 고령 창작자\",\"scenario\":\"전문 용어 없이 다음 동작을 이해한다\",\"variant\":\"treatment\",\"cta\":\"첫 작품 보호하기\"},{\"persona\":\"P10\",\"role\":\"모바일 위주 웹툰 작가\",\"scenario\":\"작은 화면에서 업로드 경로를 찾는다\",\"variant\":\"treatment\",\"cta\":\"첫 작품 보호하기\"}]",
+  "responses": [
+    {
+      "persona": "P01",
+      "variant": "treatment",
+      "action": "click",
+      "understanding": 4,
+      "reason": "첫 작품을 등록하는 시작점으로 보고 눌러 다음 단계를 확인할 수 있다. 등록 후 분석 진행 상태를 확인할 수 있다는 점은 알 수 있지만, 법적 보호가 제공된다고 단정할 수는 없다."
+    },
+    {
+      "persona": "P02",
+      "variant": "treatment",
+      "action": "click",
+      "understanding": 3,
+      "reason": "작품 등록 화면으로 이어진다는 점은 알 수 있어 빠르게 진행하려고 누른다. 다만 ‘첫 작품’이라는 문구가 반복 등록 업무에 맞는지는 분명하지 않다."
+    },
+    {
+      "persona": "P03",
+      "variant": "treatment",
+      "action": "defer",
+      "understanding": 3,
+      "reason": "버튼이 작품 등록으로 이어질 것으로 이해하지만, 키보드만으로 버튼을 찾고 조작할 수 있는지는 화면 정보만으로 알 수 없어 확인이 필요하다."
+    },
+    {
+      "persona": "P04",
+      "variant": "control",
+      "action": "defer",
+      "understanding": 4,
+      "reason": "‘작품 등록’은 다음 행동이 등록임을 분명히 전달한다. 하지만 등록 후 탐지 기능과 법적 보호의 차이에 대한 설명이 없어 목적을 판단하려면 정보가 더 필요하다."
+    },
+    {
+      "persona": "P05",
+      "variant": "control",
+      "action": "click",
+      "understanding": 5,
+      "reason": "과제 작품 한 장을 등록하려는 목표에 ‘작품 등록’이 직접 맞는다. 누르면 제목과 설명, PNG/JPEG 파일을 입력하는 화면으로 간다는 점을 이해할 수 있다."
+    },
+    {
+      "persona": "P06",
+      "variant": "treatment",
+      "action": "click",
+      "understanding": 3,
+      "reason": "작품 등록을 시작하고 분석 진행 상태를 확인할 수 있는 서비스라는 점은 파악해 눌러 본다. 여러 작품의 모니터링 관리 기능까지 제공되는지는 알 수 없다."
+    },
+    {
+      "persona": "P07",
+      "variant": "control",
+      "action": "defer",
+      "understanding": 4,
+      "reason": "버튼이 등록으로 이어진다는 뜻은 이해하지만, 이미지 이용 범위나 개인정보 처리 설명이 화면에 없어 업로드 전에 확인이 필요하다."
+    },
+    {
+      "persona": "P08",
+      "variant": "control",
+      "action": "defer",
+      "understanding": 4,
+      "reason": "작품을 등록하는 동작은 명확하지만, 상품 이미지 도용 방지나 탐지 기능에 대한 정보는 없다. 해당 수단인지 확인하기 전에는 진행을 보류한다."
+    },
+    {
+      "persona": "P09",
+      "variant": "treatment",
+      "action": "click",
+      "understanding": 3,
+      "reason": "‘보호하기’가 쉬운 말이라 다음 행동을 누르기는 쉽다. 다만 화면에서 확인되는 것은 작품 등록과 분석 진행 상태이므로, 보호가 무엇을 뜻하는지는 확실히 이해할 수 없다."
+    },
+    {
+      "persona": "P10",
+      "variant": "treatment",
+      "action": "click",
+      "understanding": 4,
+      "reason": "첫 작품을 등록하는 경로로 이해하고 업로드 화면을 열어 보려 한다. 다만 작은 화면에서 입력과 파일 선택이 편리한지는 이 화면 정보만으로 알 수 없다."
+    }
+  ]
+}
